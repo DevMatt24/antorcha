@@ -75,37 +75,63 @@ else
         <h1>@actual.Titulo</h1>
         @if (vista == "aprende")
         {
-            <ul>@foreach (var idea in actual.Aprende) { <li>@idea</li> }</ul>
-            <button class="principal" @onclick='() => vista = "juego"'>Jugar</button>
+            <p class="idea">@actual.Idea</p>
+            <blockquote>📖 @actual.Versiculo</blockquote>
+            @foreach (var p in actual.Puntos) { <div class="punto">@p.Texto<small>@p.Cita</small></div> }
+            <button class="principal" @onclick='() => vista = "juego"'>¡A jugar!</button>
         }
         else if (vista == "juego")
         {
-            <progress value="@paso" max="@Total"></progress>
-            @if (actual.Tipo == "ordenar")
+            var act = Act;
+            <progress value="@paso" max="@actual.Actividades.Length"></progress>
+            @if (act.Tipo == "completar")
             {
-                <p>Toca los hechos en orden.</p>
-                <ol>@foreach (var hecho in actual.Orden!.Take(paso)) { <li>@hecho</li> }</ol>
-                @foreach (var o in mezcla.Where(x => !actual.Orden!.Take(paso).Contains(x)))
+                var trozos = act.Texto.Split("___");
+                <h2>@for (var i = 0; i < trozos.Length; i++)
                 {
-                    <button class="opcion" @key="o" @onclick="() => Responder(o)">@o</button>
+                    @trozos[i]
+                    if (i < trozos.Length - 1) { <span class="hueco" data-zona="sig">@(i < puestos.Count ? puestos[i] : "…")</span> }
+                }</h2>
+            }
+            else { <h2>@act.Texto</h2> }
+            <p class="guia">@(act.Tipo == "arrastrar" ? "Arrastra la ficha a su lugar (o toca la ficha y luego el lugar)." : act.Tipo == "elegir" ? "Toca una respuesta." : "Arrastra o toca la que sigue.")</p>
+            @if (act.Tipo == "ordenar")
+            {
+                <ol>@foreach (var h in puestos) { <li>@h</li> }</ol>
+                <div class="zona" data-zona="sig">Suelta aquí el siguiente</div>
+            }
+            @if (act.Tipo == "arrastrar")
+            {
+                <div class="@(act.Figura ? "zonas figura" : "zonas")">
+                    @foreach (var z in act.Opciones)
+                    {
+                        <div class="zona" data-zona="@z" @onclick="() => TocarZona(z)"><b>@z</b>
+                            @foreach (var p in act.Pares!.Where(p => p.Zona == z && puestos.Contains(p.Item))) { <span>✔ @p.Item</span> }
+                        </div>
+                    }
+                </div>
+            }
+            <div class="fichas">
+                @foreach (var f in mezcla.Where(x => !puestos.Contains(x)))
+                {
+                    <button @key="f" class="@(f == elegida ? "ficha activa" : "ficha")" data-item="@(act.Tipo == "elegir" ? null : f)" @onclick="() => Tocar(f)">@f</button>
                 }
+            </div>
+            <p role="status" class="@(mensaje.StartsWith("¡") ? "bien" : "mal")">@mensaje</p>
+            @if (resuelto)
+            {
+                <blockquote>@act.Explica<br><small>📖 @act.Cita</small></blockquote>
+                <button class="principal" @onclick="Continuar">Continuar</button>
             }
             else
             {
-                <h2>@actual.Preguntas![paso].Texto</h2>
-                @foreach (var o in mezcla)
-                {
-                    <button class="opcion" @onclick="() => Responder(o)">@o</button>
-                }
+                <button @onclick="() => conAyuda = true">💡 Ayuda</button>
+                @if (conAyuda) { <p class="ayuda">Busca la respuesta en @act.Cita</p> }
             }
-            <p role="status" class="@(mensaje == "¡Correcto!" ? "bien" : "mal")">@mensaje</p>
-            <button @onclick="() => conAyuda = true">Pedir ayuda</button>
-            @if (conAyuda) { <p class="ayuda">📖 Lee @actual.Ayuda</p> }
         }
         else
         {
             <h2>@(new string('★', Puntos)) ¡Bien hecho, @perfil.Nombre!</h2>
-            <p>Repasa: @actual.Ayuda</p>
             @if (errores > 0)
             {
                 <blockquote>Reto para salir de la comodidad: @reto</blockquote>
@@ -129,10 +155,11 @@ else
     string vista = "inicio", nombre = "", saludo = "", mensaje = "", reto = "";
     string[] mezcla = Array.Empty<string>();
     int indice, paso, errores;
-    bool conAyuda;
+    bool conAyuda, resuelto;
+    string? elegida;
+    readonly List<string> puestos = new();
 
     int Hechas => perfil.Antorchas.Count;
-    int Total => actual!.Tipo == "ordenar" ? actual.Orden!.Length : actual.Preguntas!.Length;
     int Puntos => errores > 0 ? 1 : conAyuda ? 2 : 3;
 
     protected override async Task OnInitializedAsync()
@@ -140,7 +167,7 @@ else
         var json = await JS.InvokeAsync<string?>("localStorage.getItem", "antorcha.perfil");
         try { if (json is not null) perfil = JsonSerializer.Deserialize<Perfil>(json) ?? new(); }
         catch (JsonException) { perfil = new(); }
-        leccion = await Http.GetFromJsonAsync<Leccion>("data/leccion1.json");
+        leccion = await Http.GetFromJsonAsync<Leccion>("data/leccion1v2.json");
         await JS.InvokeVoidAsync("tema", perfil.Oscuro);
         if (perfil.Nombre != "")
         {
@@ -177,31 +204,72 @@ else
         await Guardar();
     }
 
+    Actividad Act => actual!.Actividades[paso];
+
     void Abrir(int k)
     {
-        (indice, paso, errores, conAyuda, mensaje) = (k, 0, 0, false, "");
+        (indice, paso, errores, conAyuda) = (k, 0, 0, false);
         actual = leccion!.Estaciones[k];
-        Mezclar();
+        Preparar();
         vista = "aprende";
     }
 
-    void Mezclar()
+    void Preparar()
     {
-        mezcla = (actual!.Tipo == "ordenar" ? actual.Orden! : actual.Preguntas![paso].Opciones).ToArray();
+        puestos.Clear();
+        (mensaje, elegida, resuelto) = ("", null, false);
+        var a = Act;
+        mezcla = a.Tipo == "arrastrar" ? a.Pares!.Select(p => p.Item).ToArray()
+            : a.Tipo == "elegir" ? a.Opciones.ToArray()
+            : a.Orden!.Concat(a.Opciones).ToArray();
         Random.Shared.Shuffle(mezcla);
     }
 
-    async Task Responder(string opcion)
+    async Task Tocar(string f)
     {
-        var correcta = actual!.Tipo == "ordenar" ? actual.Orden![paso] : actual.Preguntas![paso].Correcta;
-        if (opcion != correcta) { errores++; mensaje = actual.Fallo; return; }
+        if (Act.Tipo == "arrastrar") elegida = f;
+        else await Responder(f, "sig");
+    }
+
+    async Task TocarZona(string z)
+    {
+        if (elegida is not null) await Responder(elegida, z);
+    }
+
+    [JSInvokable]
+    public async Task Soltar(string item, string zona)
+    {
+        await Responder(item, zona);
+        StateHasChanged();
+    }
+
+    Task Responder(string item, string zona)
+    {
+        if (vista != "juego" || resuelto || puestos.Contains(item)) return Task.CompletedTask;
+        var a = Act;
+        var bien = a.Tipo == "elegir" ? item == a.Correcta
+            : a.Tipo == "arrastrar" ? a.Pares!.Any(p => p.Item == item && p.Zona == zona)
+            : puestos.Count < a.Orden!.Length && item == a.Orden[puestos.Count];
+        elegida = null;
+        if (!bien) { errores++; mensaje = actual!.Fallo; return Task.CompletedTask; }
         mensaje = "¡Correcto!";
-        paso++;
-        if (paso < Total) { if (actual.Tipo != "ordenar") Mezclar(); return; }
+        if (a.Tipo != "elegir") puestos.Add(item);
+        resuelto = a.Tipo == "elegir" || puestos.Count == (a.Tipo == "arrastrar" ? a.Pares!.Length : a.Orden!.Length);
+        return Task.CompletedTask;
+    }
+
+    async Task Continuar()
+    {
+        if (paso + 1 < actual!.Actividades.Length) { paso++; Preparar(); return; }
         perfil.Antorchas[indice] = Math.Max(Puntos, perfil.Antorchas.GetValueOrDefault(indice));
         NuevoReto();
         vista = "fin";
         await Guardar();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await JS.InvokeVoidAsync("arrastre", DotNetObjectReference.Create(this));
     }
 
     void NuevoReto() => reto = leccion!.Retos.Where(r => r != reto).OrderBy(_ => Random.Shared.Next()).First();
