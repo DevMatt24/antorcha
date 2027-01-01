@@ -57,3 +57,15 @@ header { position:sticky; top:0; z-index:1; background:var(--fondo); padding-blo
 .figura { grid-template-columns:1fr; justify-items:center; gap:3px; }
 .figura .zona { box-sizing:border-box; width:50%; } .figura .zona:nth-child(2) { width:85%; } .figura .zona:nth-child(3) { width:65%; } .figura .zona:nth-child(5) { width:75%; }
 .hueco { display:inline-block; min-width:5rem; border-bottom:3px solid var(--oro); text-align:center; }
+
+.marco { margin:1rem auto; max-width:16rem; padding:1rem; background:var(--papel); border:6px double var(--oro); border-radius:1rem; text-align:center; }
+.estatua i { transition:background .6s; }
+.estatua i:nth-child(4) { width:3.8rem; } .estatua i:nth-child(5) { width:5rem; height:1.2rem; }
+.estatua .m4 { background:linear-gradient(90deg,#6d6a70 50%,#b5704a 50%); }
+.tiempo { height:.4rem; background:var(--papel); }
+.tiempo i { display:block; height:100%; background:var(--acento); animation:correr 30s linear forwards; }
+@keyframes correr { to { width:0; } }
+.chispa { position:fixed; top:-2rem; z-index:9; pointer-events:none; font-size:1.4rem; animation:caer 1.6s ease-in forwards; }
+@keyframes caer { to { transform:translateY(100vh) rotate(360deg); opacity:0; } }
+.final { animation:piedra .8s cubic-bezier(.3,1.6,.6,1); }
+@keyframes piedra { from { transform:translateY(-60vh) rotate(-8deg); } }

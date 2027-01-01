@@ -41,15 +41,18 @@ else
     {
         <button @onclick='() => vista = "inicio"'>Volver</button>
         <h1>@leccion.Titulo</h1>
-        <div class="estatua" aria-label="Estatua: se completa al jugar">
-            @for (var p = 0; p < 4; p++)
-            {
-                <i class="@(Hechas >= (p + 1) * 2 ? $"m{p}" : "")"></i>
-            }
-        </div>
+        <figure class="marco">
+            <div class="estatua">
+                @for (var p = 0; p < 5; p++)
+                {
+                    <i class="@(Hechas >= metas[p] ? $"m{p}" : "")"></i>
+                }
+            </div>
+            <figcaption>Estatua: @metas.Count(m => Hechas >= m) de 5 partes</figcaption>
+        </figure>
         @if (Hechas == leccion.Estaciones.Length)
         {
-            <blockquote>🪨 ¡Llegó la Piedra! «El Dios del cielo levantará un reino que nunca jamás se corromperá» (Daniel 2:44, RV1909).</blockquote>
+            <blockquote class="final">🪨 ¡Llegó la Piedra! «El Dios del cielo levantará un reino que nunca jamás se corromperá» (Daniel 2:44, RV1909).</blockquote>
         }
         @for (var i = 0; i < leccion.Estaciones.Length; i++)
         {
@@ -78,12 +81,13 @@ else
             <p class="idea">@actual.Idea</p>
             <blockquote>📖 @actual.Versiculo</blockquote>
             @foreach (var p in actual.Puntos) { <div class="punto">@p.Texto<small>@p.Cita</small></div> }
-            <button class="principal" @onclick='() => vista = "juego"'>¡A jugar!</button>
+            <button class="principal" @onclick="Jugar">¡A jugar!</button>
         }
         else if (vista == "juego")
         {
             var act = Act;
             <progress value="@paso" max="@actual.Actividades.Length"></progress>
+            @if (!resuelto && !conAyuda) { <div class="tiempo" @key="ronda"><i></i></div> }
             @if (act.Tipo == "completar")
             {
                 var trozos = act.Texto.Split("___");
@@ -158,6 +162,31 @@ else
     bool conAyuda, resuelto;
     string? elegida;
     readonly List<string> puestos = new();
+    readonly int[] metas = { 1, 2, 3, 5, 7 };
+    CancellationTokenSource? reloj;
+    int ronda;
+
+    void Jugar() { vista = "juego"; Reloj(); }
+
+    // Reinicia los 30 segundos para responder
+    void Reloj()
+    {
+        reloj?.Cancel();
+        reloj = new();
+        ronda++;
+        _ = Esperar(reloj.Token);
+    }
+
+    async Task Esperar(CancellationToken token)
+    {
+        try { await Task.Delay(30000, token); }
+        catch (TaskCanceledException) { return; }
+        if (vista != "juego" || resuelto) return;
+        conAyuda = true;
+        mensaje = "⏰ ¿Sigues ahí? Te dejo una pista.";
+        await JS.InvokeVoidAsync("fx", "aviso");
+        StateHasChanged();
+    }
 
     int Hechas => perfil.Antorchas.Count;
     int Puntos => errores > 0 ? 1 : conAyuda ? 2 : 3;
@@ -243,28 +272,37 @@ else
         StateHasChanged();
     }
 
-    Task Responder(string item, string zona)
+    async Task Responder(string item, string zona)
     {
-        if (vista != "juego" || resuelto || puestos.Contains(item)) return Task.CompletedTask;
+        if (vista != "juego" || resuelto || puestos.Contains(item)) return;
         var a = Act;
         var bien = a.Tipo == "elegir" ? item == a.Correcta
             : a.Tipo == "arrastrar" ? a.Pares!.Any(p => p.Item == item && p.Zona == zona)
             : puestos.Count < a.Orden!.Length && item == a.Orden[puestos.Count];
         elegida = null;
-        if (!bien) { errores++; mensaje = actual!.Fallo; return Task.CompletedTask; }
+        if (!bien)
+        {
+            errores++;
+            mensaje = actual!.Fallo;
+            Reloj();
+            await JS.InvokeVoidAsync("fx", "mal");
+            return;
+        }
         mensaje = "¡Correcto!";
         if (a.Tipo != "elegir") puestos.Add(item);
         resuelto = a.Tipo == "elegir" || puestos.Count == (a.Tipo == "arrastrar" ? a.Pares!.Length : a.Orden!.Length);
-        return Task.CompletedTask;
+        if (resuelto) reloj?.Cancel(); else Reloj();
+        await JS.InvokeVoidAsync("fx", "bien");
     }
 
     async Task Continuar()
     {
-        if (paso + 1 < actual!.Actividades.Length) { paso++; Preparar(); return; }
+        if (paso + 1 < actual!.Actividades.Length) { paso++; Preparar(); Reloj(); return; }
         perfil.Antorchas[indice] = Math.Max(Puntos, perfil.Antorchas.GetValueOrDefault(indice));
         NuevoReto();
         vista = "fin";
         await Guardar();
+        await JS.InvokeVoidAsync("fx", "fiesta");
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
