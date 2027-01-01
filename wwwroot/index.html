@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antorcha</title>
+  <base href="/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap"></script>
+</head>
+<body>
+  <div id="app">Cargando…</div>
+  <script>
+    function tema(oscuro) { document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro"; }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");
+  </script>
+  <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+</html>

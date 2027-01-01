@@ -1,0 +1,459 @@
+{
+ "titulo": "El propósito de la profecía",
+ "estaciones": [
+  {
+   "titulo": "Rumbo a Babilonia",
+   "tipo": "elegir",
+   "aprende": [
+    "Hacia el 605 a. C., Daniel fue llevado cautivo.",
+    "Judá abandonó a Dios, no lo dio a conocer, rechazó a los profetas y confió en Egipto.",
+    "Los relatos son históricos y también tienen valor profético.",
+    "La profecía habla del futuro, pero sobre todo de Dios."
+   ],
+   "ayuda": "Jeremías 27:12-17 y Daniel 1:1-2",
+   "fallo": "Revisa qué decían los profetas.",
+   "preguntas": [
+    {
+     "texto": "Abandonar la adoración a Dios",
+     "opciones": [
+      "Llevó al cautiverio",
+      "No fue la causa"
+     ],
+     "correcta": "Llevó al cautiverio"
+    },
+    {
+     "texto": "Escuchar a Jeremías",
+     "opciones": [
+      "Llevó al cautiverio",
+      "No fue la causa"
+     ],
+     "correcta": "No fue la causa"
+    },
+    {
+     "texto": "Confiar en Egipto",
+     "opciones": [
+      "Llevó al cautiverio",
+      "No fue la causa"
+     ],
+     "correcta": "Llevó al cautiverio"
+    },
+    {
+     "texto": "Rechazar a los profetas",
+     "opciones": [
+      "Llevó al cautiverio",
+      "No fue la causa"
+     ],
+     "correcta": "Llevó al cautiverio"
+    },
+    {
+     "texto": "No dar a conocer a Dios a las naciones",
+     "opciones": [
+      "Llevó al cautiverio",
+      "No fue la causa"
+     ],
+     "correcta": "Llevó al cautiverio"
+    }
+   ],
+   "orden": null
+  },
+  {
+   "titulo": "La mesa del rey",
+   "tipo": "elegir",
+   "aprende": [
+    "Babilonia impresionaba con sus murallas, puertas, palacios y templos.",
+    "El rey quería convencerlos de que su imperio y sus dioses eran superiores.",
+    "No se trataba solo de comida, sino de obedecer a Dios.",
+    "Dios hizo que el jefe de palacio viera bien a Daniel."
+   ],
+   "ayuda": "Daniel 1:3-20",
+   "fallo": "Uy, creo que hace falta más Biblia y menos reels.",
+   "preguntas": [
+    {
+     "texto": "¿Qué nombre le dieron a Daniel?",
+     "opciones": [
+      "Beltsasar",
+      "Sadrac",
+      "Mesac",
+      "Abed-nego"
+     ],
+     "correcta": "Beltsasar"
+    },
+    {
+     "texto": "¿Y a Ananías?",
+     "opciones": [
+      "Beltsasar",
+      "Sadrac",
+      "Mesac",
+      "Abed-nego"
+     ],
+     "correcta": "Sadrac"
+    },
+    {
+     "texto": "¿Y a Misael?",
+     "opciones": [
+      "Beltsasar",
+      "Sadrac",
+      "Mesac",
+      "Abed-nego"
+     ],
+     "correcta": "Mesac"
+    },
+    {
+     "texto": "¿Y a Azarías?",
+     "opciones": [
+      "Beltsasar",
+      "Sadrac",
+      "Mesac",
+      "Abed-nego"
+     ],
+     "correcta": "Abed-nego"
+    },
+    {
+     "texto": "Daniel propuso en su corazón de no...",
+     "opciones": [
+      "contaminarse",
+      "rendirse",
+      "quejarse"
+     ],
+     "correcta": "contaminarse"
+    },
+    {
+     "texto": "¿Qué prueba pidió?",
+     "opciones": [
+      "Diez días con legumbres y agua",
+      "Comer una sola vez",
+      "Escapar de noche"
+     ],
+     "correcta": "Diez días con legumbres y agua"
+    },
+    {
+     "texto": "Tu grupo hace algo contra tus principios. ¿Qué haces?",
+     "opciones": [
+      "Cedo solo una vez",
+      "Explico con respeto y propongo otra cosa",
+      "Me burlo de ellos"
+     ],
+     "correcta": "Explico con respeto y propongo otra cosa"
+    }
+   ],
+   "orden": null
+  },
+  {
+   "titulo": "El sueño que nadie pudo explicar",
+   "tipo": "ordenar",
+   "aprende": [
+    "El rey tenía poder, pero temía el futuro.",
+    "Dios le dio el sueño a un rey pagano y toda la corte se enteró.",
+    "Sabios y astrólogos fracasaron.",
+    "Daniel y sus amigos oraron y dieron la gloria a Dios."
+   ],
+   "ayuda": "Daniel 2:1-30",
+   "fallo": "Ni los sabios de Babilonia acertaron. ¡Otra vez!",
+   "preguntas": null,
+   "orden": [
+    "El rey tiene un sueño",
+    "Los sabios fracasan",
+    "Sale el decreto de muerte",
+    "Daniel pide tiempo",
+    "Los amigos oran",
+    "Dios revela el misterio",
+    "Daniel alaba a Dios",
+    "Daniel habla con el rey"
+   ]
+  },
+  {
+   "titulo": "La estatua y la piedra",
+   "tipo": "elegir",
+   "aprende": [
+    "La estatua representa reinos: después de Babilonia vendría otro.",
+    "Una piedra no cortada por manos la destruye.",
+    "El reino de Dios nunca será destruido."
+   ],
+   "ayuda": "Daniel 2:31-45",
+   "fallo": "Tu estatua quedó patas arriba. Mira desde la cabeza.",
+   "preguntas": [
+    {
+     "texto": "Oro",
+     "opciones": [
+      "Cabeza",
+      "Pecho y brazos",
+      "Vientre y muslos",
+      "Piernas",
+      "Pies"
+     ],
+     "correcta": "Cabeza"
+    },
+    {
+     "texto": "Plata",
+     "opciones": [
+      "Cabeza",
+      "Pecho y brazos",
+      "Vientre y muslos",
+      "Piernas",
+      "Pies"
+     ],
+     "correcta": "Pecho y brazos"
+    },
+    {
+     "texto": "Bronce",
+     "opciones": [
+      "Cabeza",
+      "Pecho y brazos",
+      "Vientre y muslos",
+      "Piernas",
+      "Pies"
+     ],
+     "correcta": "Vientre y muslos"
+    },
+    {
+     "texto": "Hierro",
+     "opciones": [
+      "Cabeza",
+      "Pecho y brazos",
+      "Vientre y muslos",
+      "Piernas",
+      "Pies"
+     ],
+     "correcta": "Piernas"
+    },
+    {
+     "texto": "Hierro con barro",
+     "opciones": [
+      "Cabeza",
+      "Pecho y brazos",
+      "Vientre y muslos",
+      "Piernas",
+      "Pies"
+     ],
+     "correcta": "Pies"
+    },
+    {
+     "texto": "¿Dónde golpea la piedra?",
+     "opciones": [
+      "En la cabeza",
+      "En los pies",
+      "En el pecho"
+     ],
+     "correcta": "En los pies"
+    }
+   ],
+   "orden": null
+  },
+  {
+   "titulo": "¿Para qué sirve la profecía?",
+   "tipo": "elegir",
+   "aprende": [
+    "Muestra que solo Dios conoce el futuro y fortalece la fe.",
+    "Responde grandes preguntas, aunque no entendamos cada detalle.",
+    "Dios está sobre todo gobernante y todos le rendirán cuentas.",
+    "Da esperanza en un mundo injusto."
+   ],
+   "ayuda": "Daniel 2:21, 39, 44 y Juan 13:19",
+   "fallo": "Esa llave no abre. Lee de nuevo.",
+   "preguntas": [
+    {
+     "texto": "Lo anunciado se cumplió: puedo confiar",
+     "opciones": [
+      "Fortalece la fe",
+      "Responde grandes preguntas",
+      "Muestra quién gobierna",
+      "Da esperanza"
+     ],
+     "correcta": "Fortalece la fe"
+    },
+    {
+     "texto": "¿Hacia dónde va este mundo?",
+     "opciones": [
+      "Fortalece la fe",
+      "Responde grandes preguntas",
+      "Muestra quién gobierna",
+      "Da esperanza"
+     ],
+     "correcta": "Responde grandes preguntas"
+    },
+    {
+     "texto": "Los poderosos hacen lo que quieren",
+     "opciones": [
+      "Fortalece la fe",
+      "Responde grandes preguntas",
+      "Muestra quién gobierna",
+      "Da esperanza"
+     ],
+     "correcta": "Muestra quién gobierna"
+    },
+    {
+     "texto": "Tanta injusticia me desanima",
+     "opciones": [
+      "Fortalece la fe",
+      "Responde grandes preguntas",
+      "Muestra quién gobierna",
+      "Da esperanza"
+     ],
+     "correcta": "Da esperanza"
+    }
+   ],
+   "orden": null
+  },
+  {
+   "titulo": "Detectives de la Biblia",
+   "tipo": "elegir",
+   "aprende": [
+    "Dios conoce el futuro.",
+    "Ejerce poder y justicia supremos.",
+    "Ofrece esperanza eterna."
+   ],
+   "ayuda": "cada cita en tu Biblia",
+   "fallo": "Detective, esa pista va en otra carpeta.",
+   "preguntas": [
+    {
+     "texto": "Isaías 46:9-10",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Conoce el futuro"
+    },
+    {
+     "texto": "Juan 13:19",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Conoce el futuro"
+    },
+    {
+     "texto": "Juan 14:29",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Conoce el futuro"
+    },
+    {
+     "texto": "Daniel 2:20-22",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Poder y justicia"
+    },
+    {
+     "texto": "Daniel 4:35",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Poder y justicia"
+    },
+    {
+     "texto": "Juan 14:1-3",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Esperanza eterna"
+    },
+    {
+     "texto": "1 Tesalonicenses 4:13-18",
+     "opciones": [
+      "Conoce el futuro",
+      "Poder y justicia",
+      "Esperanza eterna"
+     ],
+     "correcta": "Esperanza eterna"
+    }
+   ],
+   "orden": null
+  },
+  {
+   "titulo": "La Piedra viene",
+   "tipo": "elegir",
+   "aprende": [
+    "Jesús volverá a poner las cosas en orden y defender a los oprimidos.",
+    "Nos preparamos por amor, no por miedo.",
+    "Elena de White enseña que Daniel valoró la aprobación de Dios más que su vida.",
+    "Una concesión lleva a otra, y Dios fortalece a quien quiere obedecerle.",
+    "La grandeza se mide por la fidelidad, y la vida eterna vale todo sacrificio."
+   ],
+   "ayuda": "Daniel 2:44-45; Profetas y reyes (sobre Daniel)",
+   "fallo": "Eso pesa menos de lo que parece.",
+   "preguntas": [
+    {
+     "texto": "Los seguidores",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Pasa"
+    },
+    {
+     "texto": "Los títulos",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Pasa"
+    },
+    {
+     "texto": "El dinero",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Pasa"
+    },
+    {
+     "texto": "El reino de Dios",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Permanece"
+    },
+    {
+     "texto": "El amor de Dios",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Permanece"
+    },
+    {
+     "texto": "La vida eterna",
+     "opciones": [
+      "Pasa",
+      "Permanece"
+     ],
+     "correcta": "Permanece"
+    }
+   ],
+   "orden": null
+  }
+ ],
+ "reflexiones": [
+  "¿Qué desafíos enfrentaron Daniel y sus amigos? ¿Cuáles se parecen a los tuyos?",
+  "¿Cuál fue el secreto de su fidelidad?",
+  "¿Qué determina tus valores y prioridades, comparado con Daniel y el rey?",
+  "¿Cómo compartir la verdad en un ambiente hostil?",
+  "¿Cómo puedes escuchar mejor la voz de Dios?",
+  "¿En qué se parece la forma en que Dios usó a Daniel a cómo usa a la iglesia?",
+  "¿Cómo te da certeza y esperanza la profecía?",
+  "¿Cuán convencido estás del regreso de Jesús? ¿Qué hábito revisarías?",
+  "¿Cuánto has estudiado profecía y qué esperas aprender?",
+  "Para llevar: comparte con valentía sin esperar influencia; Dios usa a personas comunes; la profecía revela su carácter. ¿Cuál te toca más?"
+ ],
+ "retos": [
+  "Comparte tu versículo favorito con alguien.",
+  "Canta un coro con un amigo.",
+  "Envía un mensaje de ánimo a un hermano de la iglesia.",
+  "Cuenta en la próxima clase qué aprendiste.",
+  "Memoriza Daniel 2:44.",
+  "Con permiso (y el de sus padres si es menor), tómate una foto con alguien de la iglesia y publícala con un mensaje."
+ ]
+}

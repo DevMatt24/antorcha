@@ -1,0 +1,208 @@
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<main>
+@if (leccion is null) { <p>Encendiendo la antorcha…</p> }
+else if (perfil.Nombre == "")
+{
+    <h1>¡Bienvenido!</h1>
+    <p>¿Cómo te llamas? Solo se guarda en este dispositivo.</p>
+    <input @bind="nombre" @bind:event="oninput" maxlength="20" aria-label="Tu nombre" />
+    <button class="principal" disabled="@string.IsNullOrWhiteSpace(nombre)" @onclick="Entrar">Empezar</button>
+}
+else
+{
+    <header>
+        <strong class="marca">Antorcha</strong>
+        <span class="puntos">🔥 @perfil.Antorchas.Values.Sum() / @(leccion.Estaciones.Length * 3)</span>
+        <button @onclick="CambiarTema">@(perfil.Oscuro ? "☀️ Claro" : "🌙 Oscuro")</button>
+    </header>
+
+    @if (vista == "inicio")
+    {
+        <section class="portada">
+            <h1>@saludo</h1>
+            <p>Jesús en la profecía apocalíptica</p>
+            <progress value="@Hechas" max="@leccion.Estaciones.Length"></progress>
+            <small>@Hechas de @leccion.Estaciones.Length estaciones completadas</small>
+        </section>
+        @for (var n = 1; n <= titulos.Length; n++)
+        {
+            var abre = inicio.AddDays((n - 1) * 7);
+            var lista = n == 1 && DateOnly.FromDateTime(DateTime.Now) >= abre;
+            <button class="tarjeta" disabled="@(!lista)" @onclick='() => vista = "mapa"'>
+                <span class="numero">@n</span>
+                <b>Lección @n: @titulos[n - 1]</b>
+                <small>@(lista ? "Jugar" : n == 1 || DateOnly.FromDateTime(DateTime.Now) < abre ? $"🔒 Se abre el {abre:dd/MM}" : "🔒 Muy pronto")</small>
+            </button>
+        }
+    }
+    else if (vista == "mapa")
+    {
+        <button @onclick='() => vista = "inicio"'>Volver</button>
+        <h1>@leccion.Titulo</h1>
+        <div class="estatua" aria-label="Estatua: se completa al jugar">
+            @for (var p = 0; p < 4; p++)
+            {
+                <i class="@(Hechas >= (p + 1) * 2 ? $"m{p}" : "")"></i>
+            }
+        </div>
+        @if (Hechas == leccion.Estaciones.Length)
+        {
+            <blockquote>🪨 ¡Llegó la Piedra! «El Dios del cielo levantará un reino que nunca jamás se corromperá» (Daniel 2:44, RV1909).</blockquote>
+        }
+        @for (var i = 0; i < leccion.Estaciones.Length; i++)
+        {
+            var k = i;
+            <button class="tarjeta" @onclick="() => Abrir(k)">
+                <span class="numero">@(k + 1)</span>
+                <b>@leccion.Estaciones[k].Titulo</b>
+                <small>@(perfil.Antorchas.TryGetValue(k, out var a) ? new string('★', a) : "Sin jugar")</small>
+            </button>
+        }
+        <h2>Para pensar</h2>
+        @for (var i = 0; i < leccion.Reflexiones.Length; i++)
+        {
+            var k = i;
+            <label>@leccion.Reflexiones[k]
+                <textarea value="@perfil.Notas.GetValueOrDefault(k)" @onchange="e => Anotar(k, e)"></textarea>
+            </label>
+        }
+    }
+    else if (actual is not null)
+    {
+        <button @onclick='() => vista = "mapa"'>Volver</button>
+        <h1>@actual.Titulo</h1>
+        @if (vista == "aprende")
+        {
+            <ul>@foreach (var idea in actual.Aprende) { <li>@idea</li> }</ul>
+            <button class="principal" @onclick='() => vista = "juego"'>Jugar</button>
+        }
+        else if (vista == "juego")
+        {
+            <progress value="@paso" max="@Total"></progress>
+            @if (actual.Tipo == "ordenar")
+            {
+                <p>Toca los hechos en orden.</p>
+                <ol>@foreach (var hecho in actual.Orden!.Take(paso)) { <li>@hecho</li> }</ol>
+                @foreach (var o in mezcla.Where(x => !actual.Orden!.Take(paso).Contains(x)))
+                {
+                    <button class="opcion" @key="o" @onclick="() => Responder(o)">@o</button>
+                }
+            }
+            else
+            {
+                <h2>@actual.Preguntas![paso].Texto</h2>
+                @foreach (var o in mezcla)
+                {
+                    <button class="opcion" @onclick="() => Responder(o)">@o</button>
+                }
+            }
+            <p role="status" class="@(mensaje == "¡Correcto!" ? "bien" : "mal")">@mensaje</p>
+            <button @onclick="() => conAyuda = true">Pedir ayuda</button>
+            @if (conAyuda) { <p class="ayuda">📖 Lee @actual.Ayuda</p> }
+        }
+        else
+        {
+            <h2>@new string('★', Puntos) ¡Bien hecho, @perfil.Nombre!</h2>
+            <p>Repasa: @actual.Ayuda</p>
+            @if (errores > 0)
+            {
+                <blockquote>Reto para salir de la comodidad: @reto</blockquote>
+                <button @onclick="NuevoReto">Cambiar reto</button>
+            }
+            <button class="principal" @onclick='() => vista = "mapa"'>Seguir</button>
+        }
+    }
+}
+</main>
+
+@code {
+    readonly string[] titulos = { "El propósito de la profecía", "Descifrando las profecías", "El dilema del profeta",
+        "Problemas en la iglesia", "Vivir con incertidumbre", "El principio de «día por año»", "Jesús, justo a tiempo",
+        "Jesús pone todo en orden", "Una revelación de Jesús", "Jesús en las siete iglesias", "Jesús en los siete sellos",
+        "Jesús en las siete trompetas", "Jesús como Rey vencedor" };
+    readonly DateOnly inicio = new(2026, 12, 26);
+    Leccion? leccion;
+    Perfil perfil = new();
+    Estacion? actual;
+    string vista = "inicio", nombre = "", saludo = "", mensaje = "", reto = "";
+    string[] mezcla = Array.Empty<string>();
+    int indice, paso, errores;
+    bool conAyuda;
+
+    int Hechas => perfil.Antorchas.Count;
+    int Total => actual!.Tipo == "ordenar" ? actual.Orden!.Length : actual.Preguntas!.Length;
+    int Puntos => errores > 0 ? 1 : conAyuda ? 2 : 3;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var json = await JS.InvokeAsync<string?>("localStorage.getItem", "antorcha.perfil");
+        try { if (json is not null) perfil = JsonSerializer.Deserialize<Perfil>(json) ?? new(); }
+        catch (JsonException) { perfil = new(); }
+        leccion = await Http.GetFromJsonAsync<Leccion>("data/leccion1.json");
+        await JS.InvokeVoidAsync("tema", perfil.Oscuro);
+        if (perfil.Nombre != "")
+        {
+            saludo = perfil.UltimaVisita.Date == DateTime.Today
+                ? $"Hola, {perfil.Nombre}, ¡qué bueno verte otra vez!"
+                : $"Nuevo día, nueva antorcha, {perfil.Nombre}";
+            await Guardar();
+        }
+    }
+
+    async Task Guardar()
+    {
+        perfil.UltimaVisita = DateTime.Now;
+        await JS.InvokeVoidAsync("localStorage.setItem", "antorcha.perfil", JsonSerializer.Serialize(perfil));
+    }
+
+    async Task Entrar()
+    {
+        perfil.Nombre = nombre.Trim();
+        saludo = $"¡Bienvenido, {perfil.Nombre}!";
+        await Guardar();
+    }
+
+    async Task CambiarTema()
+    {
+        perfil.Oscuro = !perfil.Oscuro;
+        await JS.InvokeVoidAsync("tema", perfil.Oscuro);
+        await Guardar();
+    }
+
+    async Task Anotar(int k, ChangeEventArgs e)
+    {
+        perfil.Notas[k] = e.Value?.ToString() ?? "";
+        await Guardar();
+    }
+
+    void Abrir(int k)
+    {
+        (indice, paso, errores, conAyuda, mensaje) = (k, 0, 0, false, "");
+        actual = leccion!.Estaciones[k];
+        Mezclar();
+        vista = "aprende";
+    }
+
+    void Mezclar()
+    {
+        mezcla = (actual!.Tipo == "ordenar" ? actual.Orden! : actual.Preguntas![paso].Opciones).ToArray();
+        Random.Shared.Shuffle(mezcla);
+    }
+
+    async Task Responder(string opcion)
+    {
+        var correcta = actual!.Tipo == "ordenar" ? actual.Orden![paso] : actual.Preguntas![paso].Correcta;
+        if (opcion != correcta) { errores++; mensaje = actual.Fallo; return; }
+        mensaje = "¡Correcto!";
+        paso++;
+        if (paso < Total) { if (actual.Tipo != "ordenar") Mezclar(); return; }
+        perfil.Antorchas[indice] = Math.Max(Puntos, perfil.Antorchas.GetValueOrDefault(indice));
+        NuevoReto();
+        vista = "fin";
+        await Guardar();
+    }
+
+    void NuevoReto() => reto = leccion!.Retos.Where(r => r != reto).OrderBy(_ => Random.Shared.Next()).First();
+}
